@@ -1,0 +1,154 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Barrel Rider Tavern</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>Barrel Rider Tavern</h1>
+        <div class="row">
+          <div><strong>Room:</strong> <span id="roomId">(none)</span></div>
+          <div><strong>Location:</strong> <span id="location">(unknown)</span></div>
+        </div>
+      </header>
+
+      <!-- Room banner + players (optional, but nice) -->
+      <section id="roomBanner" class="panel hidden">
+        <div class="row">
+          <div class="big">Room Code: <span id="roomCode"></span></div>
+          <button id="copyLink">Copy Invite Link</button>
+        </div>
+        <div class="small" id="roomHint"></div>
+      </section>
+
+      <section id="playersPanel" class="panel hidden">
+        <div class="row">
+          <strong>Players</strong>
+          <span class="small">(live)</span>
+        </div>
+        <div id="playersList" class="small"></div>
+      </section>
+
+      <div id="status" class="row small"></div>
+
+      <div class="grid">
+        <div class="main">
+          <section class="panel">
+            <div id="log" class="log"></div>
+          </section>
+
+          <section class="panel">
+            <div class="row">
+              <input id="name" placeholder="Your name" maxlength="24" />
+              <button id="createRoom">Create Room</button>
+              <input id="joinRoomId" placeholder="Room ID to join" />
+              <button id="joinRoom">Join</button>
+            </div>
+
+            <div id="builder" class="builder hidden">
+              <h2>Old Greg’s Tavern — Character Builder</h2>
+
+              <div class="row">
+                <input id="b_name" placeholder="Character name" maxlength="24" />
+              </div>
+
+              <div class="row">
+                <input id="b_concept" placeholder="Who are you? (1–3 sentences)" />
+              </div>
+
+              <div class="row">
+                <select id="b_vice"></select>
+                <select id="b_fear"></select>
+                <select id="b_promise"></select>
+              </div>
+
+              <div class="row">
+                <button id="buildChar">Create Character</button>
+              </div>
+
+              <div id="buildResult" class="small"></div>
+            </div>
+
+            <div class="row">
+              <input id="chat" placeholder="Say something..." />
+              <button id="send">Send</button>
+              <button id="resolve">DM Resolve</button>
+              <div class="row">
+  <input id="whisperTo" placeholder="Whisper to (player name)" />
+  <input id="whisperText" placeholder="Whisper message..." />
+  <button id="whisperSend">Whisper</button>
+</div>
+<section class="panel">
+  <div class="row">
+    <strong>Whispers</strong>
+    <span class="small">(only you)</span>
+  </div>
+  <div id="whisperInbox" class="small"></div>
+</section>
+            </div>
+
+            <div class="row small">
+              Tip: click <b>DM Resolve</b> when you want the AI DM (later) to respond.
+            </div>
+          </section>
+        </div>
+
+        <aside class="side">
+          <section class="panel">
+            <div class="row">
+              <strong>Your Sheet</strong>
+              <section class="panel">
+  <div class="row">
+    <strong>Party</strong>
+    <span class="small">(room)</span>
+  </div>
+  <div id="partyList" class="small"></div>
+</section>
+              <span id="connStatus" class="pill offline">offline</span>
+            </div>
+
+            <div id="sheetEmpty" class="small">
+              Join a room, then build a character.
+            </div>
+
+            <div id="sheet" class="hidden">
+              <div class="kv"><span class="k">Name</span><span id="s_name" class="v"></span></div>
+              <div class="kv"><span class="k">Archetype</span><span id="s_arch" class="v"></span></div>
+
+              <div class="hr"></div>
+
+              <div class="kv"><span class="k">HP</span><span id="s_hp" class="v"></span></div>
+              <div class="kv"><span class="k">STR</span><span id="s_str" class="v"></span></div>
+              <div class="kv"><span class="k">CLEVER</span><span id="s_clever" class="v"></span></div>
+              <div class="kv"><span class="k">LUCK</span><span id="s_luck" class="v"></span></div>
+
+              <div class="hr"></div>
+
+              <div class="k">Inventory</div>
+              <div id="s_inv" class="small"></div>
+
+              <div class="hr"></div>
+
+              <div class="k">Rumor</div>
+              <div id="s_rumor" class="small"></div>
+
+              <div class="hr"></div>
+
+              <div class="k">Oaths</div>
+              <div id="s_oaths" class="small"></div>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </div>
+
+    <script>
+      window.__ROOM_ID__ = "{{ room_id if room_id else '' }}";
+    </script>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
