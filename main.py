@@ -179,3 +179,4 @@ async def whisper(room_id: str, payload: dict):
 
     await room.broadcast({"type": "state", "state": room.state})
     return {"ok": True}
+import random

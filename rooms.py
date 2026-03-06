@@ -20,13 +20,13 @@ def default_room_state(room_id: str) -> Dict[str, Any]:
         "created_ms": now_ms(),
         "location": "Barrel Rider Tavern",
         "messages": [],  # {id, ts, who, kind, text}
+        "pending_roll": None,  # {player_id, stat, dc, reason}
         "players": {},   # player_id -> {name, sheet, inventory}
         "whispers": {},
         "world": {
             "mood": "warm",
             "rumors": [],
             "heat": 0
-            
         }
         
     }
