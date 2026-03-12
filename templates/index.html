@@ -1,5 +1,5 @@
 <!doctype html>
-<html>
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <title>Barrel Rider Tavern</title>
@@ -16,11 +16,10 @@
         </div>
       </header>
 
-      <!-- Room banner + players (optional, but nice) -->
       <section id="roomBanner" class="panel hidden">
         <div class="row">
           <div class="big">Room Code: <span id="roomCode"></span></div>
-          <button id="copyLink">Copy Invite Link</button>
+          <button type="button" id="copyLink">Copy Invite Link</button>
         </div>
         <div class="small" id="roomHint"></div>
       </section>
@@ -35,79 +34,252 @@
 
       <div id="status" class="row small"></div>
 
-      <div class="grid">
-        <div class="main">
-          <section class="panel">
-            <div id="log" class="log"></div>
+      <div class="appShell">
+        <aside class="leftNav panel">
+          <div class="navTitle">Menu</div>
+
+          <button type="button" class="tabBtn active" data-tab="chatTab">Chat</button>
+          <button type="button" class="tabBtn" data-tab="journalTab">Journal</button>
+          <button type="button" class="tabBtn" data-tab="inventoryTab">Inventory</button>
+          <button type="button" class="tabBtn" data-tab="spellsTab">Spells</button>
+          <button type="button" class="tabBtn" data-tab="characterTab">Character</button>
+          <button type="button" class="tabBtn" data-tab="mapTab">Map</button>
+
+          <div class="hr"></div>
+
+          <div class="small">
+            Future:
+            <br />• fog of war
+            <br />• AI portraits
+            <br />• faction reputation
+            <br />• secrets
+          </div>
+        </aside>
+
+        <main class="centerPane">
+          <!-- CHAT TAB -->
+          <section id="chatTab" class="tabPanel active">
+            <section class="panel">
+              <div id="log" class="log"></div>
+            </section>
+
+            <section class="panel">
+              <div class="row">
+                <input id="name" placeholder="Your player name" maxlength="24" />
+                <button type="button" id="createRoom">Create Room</button>
+                <input id="joinRoomId" placeholder="Room ID to join" />
+                <button type="button" id="joinRoom">Join</button>
+              </div>
+
+              <div id="builder" class="builder hidden">
+                <h2>Old Greg’s Tavern — Character Builder</h2>
+
+                <div class="row">
+                  <input id="b_name" placeholder="Character name" maxlength="24" />
+                </div>
+
+                <div class="row">
+                  <select id="b_archetype">
+                    <option value="">Auto-pick class from concept</option>
+                    <option value="bruiser">Bruiser</option>
+                    <option value="rogue">Rogue</option>
+                    <option value="scholar">Scholar</option>
+                    <option value="leader">Leader</option>
+                    <option value="wanderer">Wanderer</option>
+                    <option value="trickster">Trickster</option>
+                  </select>
+                </div>
+
+                <div class="row">
+                  <input id="b_concept" placeholder="Who are you? (1–3 sentences)" />
+                </div>
+
+                <div class="row">
+                  <textarea
+                    id="b_appearance"
+                    class="notesBox"
+                    placeholder="Describe your character’s appearance for their portrait..."
+                  ></textarea>
+                </div>
+
+                <div class="row">
+                  <select id="b_vice"></select>
+                  <select id="b_fear"></select>
+                  <select id="b_promise"></select>
+                </div>
+
+                <div class="row">
+                  <button type="button" id="buildChar">Create Character</button>
+                </div>
+
+                <div id="buildResult" class="small"></div>
+              </div>
+
+              <div class="row">
+                <input id="chat" placeholder="Say something or describe an action..." />
+                <button type="button" id="send">Send</button>
+                <button type="button" id="resolve">DM Resolve</button>
+                <button type="button" id="rollBtn" class="hidden">ROLL</button>
+              </div>
+
+              <div class="row">
+                <input id="whisperTo" placeholder="Whisper to (player name)" />
+                <input id="whisperText" placeholder="Whisper message..." />
+                <button type="button" id="whisperSend">Whisper</button>
+              </div>
+
+              <div class="row small">
+                Tip: use <b>Send</b> for normal talk and <b>DM Resolve</b> when you want the game master to judge an action.
+              </div>
+            </section>
           </section>
 
-          <section class="panel">
-            <div class="row">
-              <input id="name" placeholder="Your name" maxlength="24" />
-              <button id="createRoom">Create Room</button>
-              <input id="joinRoomId" placeholder="Room ID to join" />
-              <button id="joinRoom">Join</button>
-            </div>
+          <!-- JOURNAL TAB -->
+          <section id="journalTab" class="tabPanel">
+            <section class="panel">
+              <h2>Journal</h2>
 
-            <div id="builder" class="builder hidden">
-              <h2>Old Greg’s Tavern — Character Builder</h2>
-
-              <div class="row">
-                <input id="b_name" placeholder="Character name" maxlength="24" />
+              <div class="subtabs">
+                <button type="button" class="subtabBtn active" data-subtab="rumorsView">Rumors</button>
+                <button type="button" class="subtabBtn" data-subtab="mainQuestsView">Main Quests</button>
+                <button type="button" class="subtabBtn" data-subtab="sideQuestsView">Side Quests</button>
+                <button type="button" class="subtabBtn" data-subtab="completedQuestsView">Completed</button>
+                <button type="button" class="subtabBtn" data-subtab="peopleView">People</button>
+                <button type="button" class="subtabBtn" data-subtab="notesView">Notes</button>
               </div>
 
-              <div class="row">
-                <input id="b_concept" placeholder="Who are you? (1–3 sentences)" />
+              <div id="rumorsView" class="subtabPanel active">
+                <div id="journalRumors" class="small">• No rumors yet.</div>
               </div>
 
-              <div class="row">
-                <select id="b_vice"></select>
-                <select id="b_fear"></select>
-                <select id="b_promise"></select>
+              <div id="mainQuestsView" class="subtabPanel">
+                <div id="journalMainQuests" class="small">• No main quests yet.</div>
               </div>
 
-              <div class="row">
-                <button id="buildChar">Create Character</button>
+              <div id="sideQuestsView" class="subtabPanel">
+                <div id="journalSideQuests" class="small">• No side quests yet.</div>
               </div>
 
-              <div id="buildResult" class="small"></div>
-            </div>
+              <div id="completedQuestsView" class="subtabPanel">
+                <div id="journalCompletedQuests" class="small">• No completed quests yet.</div>
+              </div>
 
-            <div class="row">
-              <input id="chat" placeholder="Say something..." />
-              <button id="send">Send</button>
-              <button id="resolve">DM Resolve</button>
-              <div class="row">
-  <input id="whisperTo" placeholder="Whisper to (player name)" />
-  <input id="whisperText" placeholder="Whisper message..." />
-  <button id="whisperSend">Whisper</button>
-</div>
-<section class="panel">
-  <div class="row">
-    <strong>Whispers</strong>
-    <span class="small">(only you)</span>
-  </div>
-  <div id="whisperInbox" class="small"></div>
-</section>
-            </div>
+              <div id="peopleView" class="subtabPanel">
+                <div id="journalPeople" class="small">• No important people recorded yet.</div>
+              </div>
 
-            <div class="row small">
-              Tip: click <b>DM Resolve</b> when you want the AI DM (later) to respond.
-            </div>
+              <div id="notesView" class="subtabPanel">
+                <textarea id="playerNotes" class="notesBox" placeholder="Write notes, clues, theories..."></textarea>
+              </div>
+            </section>
           </section>
-        </div>
 
-        <aside class="side">
+          <!-- INVENTORY TAB -->
+          <section id="inventoryTab" class="tabPanel">
+            <section class="panel">
+              <h2>Inventory</h2>
+
+              <div class="subtabs">
+                <button type="button" class="subtabBtn active" data-subtab="weaponsView">Weapons</button>
+                <button type="button" class="subtabBtn" data-subtab="armorView">Armor</button>
+                <button type="button" class="subtabBtn" data-subtab="consumablesView">Consumables</button>
+                <button type="button" class="subtabBtn" data-subtab="itemsView">Items</button>
+              </div>
+
+              <div id="weaponsView" class="subtabPanel active">
+                <div id="invWeapons" class="small">(none)</div>
+              </div>
+
+              <div id="armorView" class="subtabPanel">
+                <div id="invArmor" class="small">(none)</div>
+              </div>
+
+              <div id="consumablesView" class="subtabPanel">
+                <div id="invConsumables" class="small">(none)</div>
+              </div>
+
+              <div id="itemsView" class="subtabPanel">
+                <div id="invItems" class="small">(none)</div>
+              </div>
+            </section>
+          </section>
+
+          <!-- SPELLS TAB -->
+          <section id="spellsTab" class="tabPanel">
+            <section class="panel">
+              <h2>Spells</h2>
+              <div id="spellsEmpty" class="small">No spells learned yet.</div>
+              <div id="spellsList" class="small hidden"></div>
+            </section>
+          </section>
+
+          <!-- CHARACTER TAB -->
+          <section id="characterTab" class="tabPanel">
+            <section class="panel">
+              <h2>Character</h2>
+
+              <div id="characterEmpty" class="small">
+                Join a room and build a character first.
+              </div>
+
+              <div id="characterFull" class="hidden">
+                <div id="c_portraitWrap" class="portraitWrap hidden">
+                  <img id="c_portrait" class="portraitImg" alt="Character portrait" />
+                </div>
+
+                <div class="kv"><span class="k">Name</span><span id="c_name" class="v"></span></div>
+                <div class="kv"><span class="k">Class</span><span id="c_arch" class="v"></span></div>
+                <div class="kv"><span class="k">HP</span><span id="c_hp" class="v"></span></div>
+                <div class="kv"><span class="k">STR</span><span id="c_str" class="v"></span></div>
+                <div class="kv"><span class="k">CLEVER</span><span id="c_clever" class="v"></span></div>
+                <div class="kv"><span class="k">LUCK</span><span id="c_luck" class="v"></span></div>
+
+                <div class="hr"></div>
+
+                <div class="k">Bio / Concept</div>
+                <div id="c_concept" class="small"></div>
+
+                <div class="hr"></div>
+
+                <div class="k">Appearance</div>
+                <div id="c_appearance" class="small"></div>
+
+                <div class="hr"></div>
+
+                <div class="k">Rumor</div>
+                <div id="c_rumor" class="small"></div>
+
+                <div class="hr"></div>
+
+                <div class="k">Portrait Prompt</div>
+                <div id="c_portraitPrompt" class="small"></div>
+              </div>
+            </section>
+          </section>
+
+          <!-- MAP TAB -->
+          <section id="mapTab" class="tabPanel">
+            <section class="panel">
+              <h2>Map</h2>
+
+              <div class="mapBox">
+                <div class="small">
+                  Current location:
+                  <br /><br />
+                  <strong id="mapCurrentLocation">Barrel Rider Tavern</strong>
+                  <br /><br />
+                  Discovered places:
+                  <div id="mapDiscovered" class="small" style="margin-top: 10px;">• Barrel Rider Tavern</div>
+                </div>
+              </div>
+            </section>
+          </section>
+        </main>
+
+        <aside class="rightPane">
           <section class="panel">
             <div class="row">
               <strong>Your Sheet</strong>
-              <section class="panel">
-  <div class="row">
-    <strong>Party</strong>
-    <span class="small">(room)</span>
-  </div>
-  <div id="partyList" class="small"></div>
-</section>
               <span id="connStatus" class="pill offline">offline</span>
             </div>
 
@@ -141,6 +313,22 @@
               <div class="k">Oaths</div>
               <div id="s_oaths" class="small"></div>
             </div>
+          </section>
+
+          <section class="panel">
+            <div class="row">
+              <strong>Party</strong>
+              <span class="small">(room)</span>
+            </div>
+            <div id="partyList" class="small"></div>
+          </section>
+
+          <section class="panel">
+            <div class="row">
+              <strong>Whispers</strong>
+              <span class="small">(only you)</span>
+            </div>
+            <div id="whisperInbox" class="small"></div>
           </section>
         </aside>
       </div>
